@@ -3,6 +3,10 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Layout/Navbar';
 import Login from './components/Auth/Login';
 import Register from './components/Auth/Register';
+import SlotGame from './components/Game/SlotGame';
+import DiceGame from './components/Game/DiceGame';
+import RouletteGame from './components/Game/RouletteGame';
+import BlackjackGame from './components/Game/BlackjackGame';
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -32,6 +36,10 @@ function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+              <Route path="/slot" element={<ProtectedRoute><SlotGame /></ProtectedRoute>} />
+              <Route path="/dice" element={<ProtectedRoute><DiceGame /></ProtectedRoute>} />
+              <Route path="/roulette" element={<ProtectedRoute><RouletteGame /></ProtectedRoute>} />
+              <Route path="/blackjack" element={<ProtectedRoute><BlackjackGame /></ProtectedRoute>} />
             </Routes>
           </div>
         </div>
